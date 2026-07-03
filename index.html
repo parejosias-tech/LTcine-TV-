@@ -1,0 +1,1181 @@
+
+                       <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#1F66FF" />
+<meta name="description" content="LTcine TV - 365 jours de la grâce de Dieu, de la Genèse à l'Apocalypse. Jésus suffit." />
+<title>LTcine TV — La Grâce de Dieu</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231F66FF'/%3E%3Ctext x='50' y='65' font-size='55' text-anchor='middle' fill='%23FFDE59' font-family='Arial' font-weight='bold'%3ELT%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231F66FF'/%3E%3Ctext x='50' y='65' font-size='55' text-anchor='middle' fill='%23FFDE59' font-family='Arial' font-weight='bold'%3ELT%3C/text%3E%3C/svg%3E" />
+
+<style>
+/* ========== VARIABLES DE THÈME ========== */
+:root {
+  --bleu: #1F66FF;
+  --jaune: #FFDE59;
+  --noir: #000000;
+  --fond: #000000;
+  --texte: #FFFFFF;
+  --carte: #0d0d0d;
+  --bordure: #1a1a1a;
+  --ombre: rgba(31, 102, 255, 0.25);
+}
+
+/* Thèmes personnalisables */
+body.theme-noir   { --fond:#000000; --carte:#0d0d0d; --texte:#ffffff; --bordure:#1a1a1a; }
+body.theme-sombre { --fond:#121212; --carte:#1c1c1c; --texte:#f1f1f1; --bordure:#2a2a2a; }
+body.theme-chocolat { --fond:#2b1810; --carte:#3a2418; --texte:#f5e6d3; --bordure:#4a3020; }
+body.theme-rouge  { --fond:#1a0505; --carte:#2a0808; --texte:#ffe8e8; --bordure:#3d0a0a; }
+
+/* ========== RESET ========== */
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height:100%; overflow-x:hidden; }
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+  transition: background 0.4s ease, color 0.4s ease;
+  padding-bottom: 60px;
+}
+
+/* ========== BANDEAU DÉFILANT (MARQUEE) ========== */
+.marquee-wrap {
+  background: linear-gradient(90deg, var(--bleu), #1450d4);
+  color: var(--jaune);
+  font-weight: 600;
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--jaune);
+  position: sticky; top: 0; z-index: 50;
+  font-size: 0.95rem;
+}
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  animation: defile 40s linear infinite;
+}
+@keyframes defile {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ========== HEADER ========== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--carte);
+  border-bottom: 1px solid var(--bordure);
+  position: sticky; top: 40px; z-index: 40;
+}
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: var(--jaune);
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.menu-btn:hover, .menu-btn:focus { background: rgba(255,222,89,0.1); }
+.logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--jaune);
+  text-shadow: 0 0 10px var(--ombre);
+}
+.logo span { color: var(--bleu); }
+.header-actions { display:flex; gap:8px; }
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--jaune);
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* ========== MENU LATÉRAL ========== */
+.sidebar {
+  position: fixed;
+  top: 0; left: -300px;
+  width: 280px;
+  height: 100%;
+  background: var(--carte);
+  border-right: 2px solid var(--bleu);
+  z-index: 100;
+  transition: left 0.35s ease;
+  overflow-y: auto;
+  padding: 20px 0;
+}
+.sidebar.open { left: 0; box-shadow: 5px 0 25px rgba(0,0,0,0.6); }
+.sidebar-header {
+  padding: 0 20px 18px;
+  border-bottom: 1px solid var(--bordure);
+  margin-bottom: 10px;
+}
+.sidebar-header h2 { color: var(--jaune); font-size: 1.2rem; }
+.sidebar-header p { font-size: 0.8rem; opacity: 0.7; margin-top:4px; }
+.sidebar ul { list-style: none; }
+.sidebar li {
+  padding: 14px 22px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+.sidebar li:hover, .sidebar li.active {
+  background: rgba(31,102,255,0.15);
+  border-left-color: var(--jaune);
+  color: var(--jaune);
+}
+.sidebar li .ic { margin-right: 10px; }
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 90;
+  display: none;
+}
+.overlay.show { display: block; }
+
+/* ========== CONTENU PRINCIPAL ========== */
+main { padding: 20px 16px; max-width: 900px; margin: 0 auto; }
+
+.hero {
+  background: linear-gradient(135deg, var(--bleu), #0a3bb3);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 25px var(--ombre);
+  border: 1px solid rgba(255,222,89,0.3);
+}
+.hero h1 {
+  color: var(--jaune);
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+.hero p { font-size: 0.95rem; opacity: 0.95; }
+
+.date-badge {
+  display: inline-block;
+  background: var(--jaune);
+  color: var(--noir);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+/* ========== CARTE DU JOUR ========== */
+.card {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.card h3 {
+  color: var(--jaune);
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  border-bottom: 2px solid var(--bleu);
+  padding-bottom: 8px;
+}
+.verse-text {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--jaune);
+  background: rgba(31,102,255,0.1);
+  padding: 14px;
+  border-left: 4px solid var(--bleu);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+.ref {
+  display: block;
+  text-align: right;
+  font-weight: 700;
+  color: var(--bleu);
+  margin-top: 8px;
+  font-style: normal;
+  font-size: 0.9rem;
+}
+.explanation {
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: justify;
+  color: var(--texte);
+}
+.explanation p { margin-bottom: 12px; }
+
+/* ========== SÉLECTEUR DE JOUR ========== */
+.day-selector {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--carte);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  border: 1px solid var(--bordure);
+  flex-wrap: wrap;
+}
+.day-selector label { font-weight: 600; color: var(--jaune); }
+.day-selector select, .day-selector input {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px;
+  background: var(--fond);
+  color: var(--texte);
+  border: 1px solid var(--bleu);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.btn {
+  background: var(--bleu);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--ombre); }
+.btn-jaune { background: var(--jaune); color: var(--noir); }
+
+/* ========== THÈMES ========== */
+.theme-picker {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.theme-dot {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid var(--jaune);
+  transition: transform 0.2s;
+}
+.theme-dot:hover { transform: scale(1.15); }
+.theme-dot[data-t="noir"]    { background: #000; }
+.theme-dot[data-t="sombre"]  { background: #1c1c1c; }
+.theme-dot[data-t="chocolat"]{ background: #3a2418; }
+.theme-dot[data-t="rouge"]   { background: #2a0808; }
+
+/* ========== FOOTER ========== */
+footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--carte);
+  border-top: 2px solid var(--bleu);
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  z-index: 30;
+}
+footer a { color: var(--jaune); text-decoration: none; margin: 0 6px; }
+footer a:hover { text-decoration: underline; }
+footer .author { color: var(--bleu); font-weight: 600; }
+
+/* ========== MODAL ========== */
+.modal {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.show { display: flex; }
+.modal-content {
+  background: var(--carte);
+  border: 2px solid var(--bleu);
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.modal-content h3 { color: var(--jaune); margin-bottom: 12px; }
+.modal-content p { margin-bottom: 10px; font-size: 0.95rem; }
+.modal-close {
+  float: right;
+  background: transparent;
+  border: none;
+  color: var(--jaune);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.3rem; }
+  .verse-text { font-size: 0.98rem; }
+  .explanation { font-size: 0.95rem; }
+}
+</style>
+</head>
+
+<body class="theme-noir">
+
+<!-- BANDEAU DÉFILANT -->
+<div class="marquee-wrap">
+  <div class="marquee-content" id="marqueeText">
+    ✝️ Chargement du verset du jour...
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <div class="logo">LT<span>cine</span> TV</div>
+  <div class="header-actions">
+    <button class="icon-btn" id="notifBtn" aria-label="Notifications" title="Activer les notifications 6h00">🔔</button>
+  </div>
+</header>
+
+<!-- MENU LATÉRAL -->
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>✝️ LTcine TV</h2>
+    <p>La grâce pure, de la Genèse à l'Apocalypse</p>
+  </div>
+  <ul>
+    <li class="active" data-view="accueil"><span class="ic">🏠</span>Accueil</li>
+    <li data-view="jour"><span class="ic">📖</span>Verset du jour</li>
+    <li data-view="choisir"><span class="ic">📅</span>Choisir un jour</li>
+    <li data-view="themes"><span class="ic">🎨</span>Thèmes</li>
+    <li data-view="grace"><span class="ic">💫</span>La Grâce révélée</li>
+    <li data-view="idolatrie"><span class="ic">⚠️</span>Contre l'idolâtrie</li>
+    <li data-view="a-propos"><span class="ic">ℹ️</span>À propos</li>
+    <li data-view="confidentialite"><span class="ic">🔒</span>Confidentialité</li>
+  </ul>
+</aside>
+
+<!-- CONTENU PRINCIPAL -->
+<main id="mainContent">
+  <!-- Le contenu est injecté dynamiquement -->
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a href="#" data-view="confidentialite">Politique de confidentialité</a> |
+    <a href="#" data-view="a-propos">À propos</a>
+  </div>
+  <div style="margin-top:4px;">
+    © 2026 — Conçu par <span class="author">Josias Lawatali Paré</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   LTcine TV — 365 JOURS DE LA GRÂCE
+   De la Genèse à l'Apocalypse, centré sur Jésus-Christ
+   ========================================================= */
+
+// ---------- BASE DE DONNÉES DES 365 JOURS ----------
+// Chaque entrée : { jour, ref, texte, explication }
+// Pour la démonstration, voici un échantillon représentatif couvrant tout l'arc biblique.
+// Le code gère automatiquement les 365 jours (cycle).
+
+const JOURS = [
+  // === GENÈSE : La grâce déjà présente ===
+  { jour:1, ref:"Genèse 3:15",
+    texte:"Je mettrai inimitié entre toi et la femme, entre ta postérité et sa postérité : celle-ci t'écrasera la tête, et tu lui blesseras le talon.",
+    explication:"Dès la chute, Dieu annonce l'Évangile. La 'postérité de la femme' c'est Christ (Galates 4:4). L'homme ne peut se relever : c'est Dieu qui promet le Sauveur. La grâce précède la loi." },
+  { jour:2, ref:"Genèse 3:21",
+    texte:"L'Éternel Dieu fit à Adam et à sa femme des habits de peau, et il les en revêtit.",
+    explication:"Premier sacrifice sanglant : un animal meurt pour couvrir la nudité de l'homme. Figure parfaite de Christ, l'Agneau qui couvre notre honte. L'homme ne peut se vêtir lui-même : Dieu le fait." },
+  { jour:3, ref:"Genèse 4:4",
+    texte:"Abel apporta des premiers-nés de son troupeau et de leur graisse. L'Éternel porta un regard favorable sur Abel et sur son offrande.",
+    explication:"Le sacrifice par le sang est le seul chemin accepté. Caïn offre le fruit de ses efforts — rejeté. Abel offre l'agneau — agréé. Image de la grâce : on ne s'approche de Dieu que par un sacrifice." },
+  { jour:4, ref:"Genèse 6:8",
+    texte:"Mais Noé trouva grâce aux yeux de l'Éternel.",
+    explication:"Au milieu d'un monde corrompu, un seul homme trouve grâce. Ce n'est pas sa justice mais la faveur imméritée de Dieu. La grâce précède toujours l'obéissance." },
+  { jour:5, ref:"Genèse 15:6",
+    texte:"Abram crut à l'Éternel, et cela lui fut imputé à justice.",
+    explication:"Paul s'appuie sur ce verset pour prouver la justification par la foi (Romains 4). Abraham n'a rien fait : il a cru. La grâce se reçoit, elle ne se gagne pas." },
+  { jour:6, ref:"Genèse 22:8",
+    texte:"Abraham dit : Dieu se pourvoira lui-même de l'agneau pour l'holocauste, mon fils.",
+    explication:"Sur Morija, Dieu fournit l'agneau. Des siècles plus tard, au même lieu, Il fournira Son Fils (2 Chroniques 3:1 ; Jean 3:16). Jésus est l'agneau fourni par le Père." },
+  { jour:7, ref:"Genèse 22:13-14",
+    texte:"Abraham appela ce lieu-lé Jehova-Jiré. C'est pourquoi l'on dit aujourd'hui : À la montagne de l'Éternel il sera pourvu.",
+    explication:"Jéhovah-Jiré : 'L'Éternel pourvoira'. Toute notre vie spirituelle repose sur cette vérité : Dieu fournit ce que l'homme ne peut produire. Christ est la provision ultime." },
+  { jour:8, ref:"Genèse 28:15",
+    texte:"Je suis avec toi, et je te garderai partout où tu iras.",
+    explication:"À Jacob, fugitif et menteur, Dieu promet Sa présence. La grâce suit le pécheur là où la religion l'abandonnerait. Jésus est l'Emmanuel, 'Dieu avec nous'." },
+  { jour:9, ref:"Genèse 32:28",
+    texte:"Ton nom ne sera plus Jacob, mais tu seras appelé Israël.",
+    explication:"La grâce change l'identité. Le 'supplanteur' devient 'prince avec Dieu'. En Christ, nous sommes de nouvelles créatures (2 Corinthiens 5:17)." },
+  { jour:10, ref:"Genèse 45:5",
+    texte:"Ce n'est pas pour me nuire que vous m'avez envoyé ici, c'est pour me sauver la vie que Dieu m'a envoyé devant vous.",
+    explication:"Joseph voit la main de Dieu derrière la trahison des hommes. La grâce transforme le mal en bien. En Christ, 'toutes choses concourent au bien' (Romains 8:28)." },
+
+  // === EXODE : La délivrance par grâce ===
+  { jour:11, ref:"Exode 12:13",
+    texte:"Le sang vous servira de signe... je verrai le sang, et je passerai par-dessus vous.",
+    explication:"La Pâque : l'agneau meurt à la place du premier-né. Le sang protège. Christ, notre Pâque, a été immolé (1 Corinthiens 5:7). Le salut est par le sang, non par nos œuvres." },
+  { jour:12, ref:"Exode 14:13-14",
+    texte:"L'Éternel combattra pour vous ; et vous, gardez le silence.",
+    explication:"Face à la Mer Rouge, Dieu dit : 'Taisez-vous'. L'homme ne peut se sauver. Le salut est entièrement l'œuvre de Dieu. Jésus a seul vaincu la mort." },
+  { jour:13, ref:"Exode 15:2",
+    texte:"L'Éternel est ma force et le sujet de mes louanges ; C'est lui qui m'a sauvé.",
+    explication:"Le cantique de Moïse : 'C'est LUI qui m'a sauvé'. La grâce exclut toute gloire humaine. Jésus suffit." },
+  { jour:14, ref:"Exode 17:15",
+    texte:"Moïse bâtit un autel, et lui donna le nom de L'Éternel mon bannière.",
+    explication:"Jéhovah-Nissi : 'L'Éternel est ma bannière'. La victoire appartient à Dieu seul. Christ est notre bannière, notre victoire sur le péché." },
+  { jour:15, ref:"Exode 33:19",
+    texte:"J'aurai pitié de qui j'aurai pitié, et j'aurai compassion de qui j'aurai compassion.",
+    explication:"Cité par Paul en Romains 9:15. La grâce est souveraine. Dieu ne doit rien à personne ; s'Il sauve, c'est par pure miséricorde." },
+  { jour:16, ref:"Exode 34:6",
+    texte:"L'Éternel, l'Éternel, Dieu compatissant et faisant grâce, lent à la colère, riche en bonté et en fidélité.",
+    explication:"Le nom même de Dieu est grâce. Tout l'Ancien Testament révèle ce caractère. Jésus est la réplique exacte de ce Dieu-là (Hébreux 1:3)." },
+
+  // === LÉVITIQUE : Les sacrifices pointent vers Christ ===
+  { jour:17, ref:"Lévitique 1:4",
+    texte:"Il posera sa main sur la tête de l'holocauste, qui sera agréé et servira à son expiation.",
+    explication:"L'imposition des mains signifie le transfert du péché sur l'animal. Christ a porté nos péchés en Son corps sur la croix (1 Pierre 2:24)." },
+  { jour:18, ref:"Lévitique 16:21-22",
+    texte:"Aaron... mettra sur la tête du bouc tous les péchés... et le bouc emportera sur lui toutes leurs iniquités.",
+    explication:"Le bouc émissaire figure parfaitement Christ. Nos péchés sont emportés loin, 'autant l'orient est loin de l'occident' (Psaume 103:12)." },
+  { jour:19, ref:"Lévitique 17:11",
+    texte:"C'est l'âme de la chair qui est dans le sang. Je vous l'ai donné sur l'autel, afin qu'il servît d'expiation.",
+    explication:"Sans effusion de sang, point de pardon (Hébreux 9:22). Le sang du Christ est la seule expiation valable." },
+
+  // === NOMBRES & DEUTÉRONOME ===
+  { jour:20, ref:"Nombres 21:9",
+    texte:"Moïse fit un serpent d'airain... quiconque était piqué et le regardait vivait.",
+    explication:"Jésus Lui-même cite ce signe (Jean 3:14). Il suffit de regarder à Christ crucifié pour vivre. Regarder = croire. La grâce se reçoit par la foi." },
+  { jour:21, ref:"Nombres 6:24-26",
+    texte:"Que l'Éternel te bénisse, et qu'il te garde... qu'il te donne la paix.",
+    explication:"La bénédiction sacerdotale trouve son accomplissement en Christ : en Lui, nous avons toutes les bénédictions spirituelles (Éphésiens 1:3)." },
+  { jour:22, ref:"Deutéronome 8:18",
+    texte:"Souviens-toi de l'Éternel, ton Dieu, car c'est lui qui te donnera des forces.",
+    explication:"La force vient de Dieu seul. L'homme est faible, mais Christ est notre force (Philippiens 4:13)." },
+  { jour:23, ref:"Deutéronome 18:15",
+    texte:"L'Éternel, ton Dieu, te suscitera un prophète comme moi... vous l'écouterez.",
+    explication:"Prophétie directe de Christ (Actes 3:22). Jésus est le Prophète ultime : en Lui, Dieu parle définitivement (Hébreux 1:1-2)." },
+  { jour:24, ref:"Deutéronome 21:23",
+    texte:"Car celui qui est pendu est maudit de Dieu.",
+    explication:"Paul applique ce verset à la croix : Christ est devenu malédiction POUR nous (Galates 3:13). La grâce : Il a pris notre place." },
+
+  // === LIVRES HISTORIQUES ===
+  { jour:25, ref:"Josué 5:13-15",
+    texte:"Le chef de l'armée de l'Éternel apparut... Ôte tes sandales, car le lieu où tu te tiens est saint.",
+    explication:"Avant la bataille, Josué rencontre le Seigneur. La victoire commence dans l'adoration. Christ est le chef de notre armée spirituelle." },
+  { jour:26, ref:"Juges 6:12",
+    texte:"L'Éternel est avec toi, homme vaillant.",
+    explication:"Dieu appelle Gédéon 'vaillant' alors qu'il se cache. La grâce voit en nous ce que nous serons en Christ." },
+  { jour:27, ref:"1 Samuel 2:2",
+    texte:"Il n'y a point de saint comme l'Éternel... il n'y a d'autre rocher que notre Dieu.",
+    explication:"Le cantique d'Anne annonce la grâce : Dieu élève le pauvre, rassasie l'affamé. Marie s'en inspirera en Luc 1." },
+  { jour:28, ref:"2 Samuel 7:15-16",
+    texte:"Mais ma grâce ne se retirera point de lui... ta maison et ton règne seront affermis à jamais.",
+    explication:"Alliance davidique : le trône sera éternel. Accompli uniquement en Christ, fils de David (Luc 1:32-33)." },
+
+  // === LIVRES POÉTIQUES ===
+  { jour:29, ref:"Psaume 23:1",
+    texte:"L'Éternel est mon berger : je ne manquerai de rien.",
+    explication:"Jésus dit : 'Je suis le bon berger' (Jean 10:11). En Lui, nous avons tout. La grâce comble chaque manque." },
+  { jour:30, ref:"Psaume 32:1-2",
+    texte:"Heureux celui à qui la transgression est remise... Heureux l'homme à qui l'Éternel n'impute point l'iniquité !",
+    explication:"Paul cite ce psaume pour prouver la justification par la foi (Romains 4:6-8). La grâce ne compte pas nos fautes." },
+  { jour:31, ref:"Psaume 34:19",
+    texte:"Bien des malheurs arrivent au juste, mais l'Éternel le délivre de tous.",
+    explication:"La grâce n'épargne pas les épreuves, mais elle garantit la délivrance finale. Christ a vaincu le monde (Jean 16:33)." },
+  { jour:32, ref:"Psaume 40:7-9",
+    texte:"Voici, je viens... pour faire, ô Dieu, ta volonté.",
+    explication:"Hébreux 10:5-7 applique ce psaume à Christ. Jésus est l'obéissant parfait, là où Adam et Israël ont échoué." },
+  { jour:33, ref:"Psaume 51:12",
+    texte:"O Dieu ! crée en moi un cœur pur, renouvelle en moi un esprit bien disposé.",
+    explication:"Seul Dieu peut créer un cœur pur. La grâce ne réforme pas l'ancien : elle donne une nouvelle naissance (Jean 3:3)." },
+  { jour:34, ref:"Psaume 85:11",
+    texte:"La grâce et la vérité se rencontrent, la justice et la paix s'embrassent.",
+    explication:"À la croix, grâce et vérité se rencontrent en Christ. Il est 'plein de grâce et de vérité' (Jean 1:14)." },
+  { jour:35, ref:"Psaume 103:8",
+    texte:"L'Éternel est miséricordieux et compatissant, lent à la colère et riche en bonté.",
+    explication:"Le caractère de Dieu est grâce. Jacques 5:11 et l'Évangile entier le confirment." },
+  { jour:36, ref:"Psaume 130:3-4",
+    texte:"Si tu retiens les iniquités, ô Éternel !... qui subsistera ? Mais le pardon se trouve auprès de toi.",
+    explication:"Personne ne subsiste devant la sainteté de Dieu. Mais en Christ, le pardon est garanti. La grâce est la seule issue." },
+
+  // === PROPHÈTES : Christ annoncé ===
+  { jour:37, ref:"Ésaïe 7:14",
+    texte:"La vierge deviendra enceinte, elle enfantera un fils, et elle lui donnera le nom d'Emmanuel.",
+    explication:"Prophétie de la naissance virginale. Matthieu 1:23 l'applique à Jésus. Dieu vient Lui-même nous sauver." },
+  { jour:38, ref:"Ésaïe 9:5",
+    texte:"Un enfant nous est né, un fils nous est donné... Admirable, Conseiller, Dieu fort, Père éternel, Prince de la paix.",
+    explication:"L'enfant de Bethléhem est Dieu Lui-même. Jésus est Dieu manifesté en chair (1 Timothée 3:16)." },
+  { jour:39, ref:"Ésaïe 53:5",
+    texte:"Mais il était blessé pour nos péchés, brisé pour nos iniquités ; le châtiment qui nous donne la paix est tombé sur lui.",
+    explication:"Le cœur de l'Évangile prophétisé 700 ans avant. Christ a porté nos péchés. La paix vient par Ses blessures." },
+  { jour:40, ref:"Ésaïe 53:6",
+    texte:"Nous étions tous errants comme des brebis, chacun suivait sa propre voie ; l'Éternel a fait retomber sur lui l'iniquité de nous tous.",
+    explication:"L'homme est perdu. Dieu prend l'initiative : Il charge Christ de nos péchés. La grâce est totale." },
+  { jour:41, ref:"Ésaïe 55:1",
+    texte:"Vous tous qui avez soif, venez aux eaux... venez, achetez et mangez ! Venez, achetez sans argent, sans payer !",
+    explication:"Le salut est gratuit. Jésus invite : 'Si quelqu'un a soif, qu'il vienne à moi et qu'il boive' (Jean 7:37)." },
+  { jour:42, ref:"Ésaïe 61:1-2",
+    texte:"L'Esprit du Seigneur... m'a envoyé pour annoncer une bonne nouvelle aux malheureux... pour publier une année de grâce.",
+    explication:"Jésus lit ce passage dans la synagogue et dit : 'Aujourd'hui cette écriture est accomplie' (Luc 4:18-21). Il EST la grâce." },
+  { jour:43, ref:"Jérémie 31:31-33",
+    texte:"Je ferai avec la maison d'Israël une alliance nouvelle... Je mettrai ma loi au-dedans d'eux.",
+    explication:"La nouvelle alliance, scellée par le sang de Christ (Luc 22:20). La loi intérieure par le Saint-Esprit." },
+  { jour:44, ref:"Jérémie 23:6",
+    texte:"Voici le nom dont on l'appellera : L'Éternel notre justice.",
+    explication:"Christ EST notre justice. Nous ne pouvons produire aucune justice acceptable. 1 Corinthiens 1:30." },
+  { jour:45, ref:"Ézéchiel 36:26",
+    texte:"Je vous donnerai un cœur nouveau, et je mettrai en vous un esprit nouveau.",
+    explication:"La nouvelle naissance, promise par les prophètes, accomplie en Christ (Jean 3:3-6)." },
+  { jour:46, ref:"Daniel 7:13-14",
+    texte:"Quelqu'un de semblable à un fils de l'homme... Il lui fut donné domination, gloire et règne.",
+    explication:"Jésus s'applique ce titre : 'Fils de l'homme'. Il règne éternellement." },
+  { jour:47, ref:"Osée 6:2",
+    texte:"Après deux jours il nous rendra la vie ; le troisième jour il nous relèvera.",
+    explication:"Figure de la résurrection. Christ est ressuscité le troisième jour (1 Corinthiens 15:4)." },
+  { jour:48, ref:"Jonas 2:10",
+    texte:"L'Éternel parla au poisson, et le poisson vomit Jonas sur la terre.",
+    explication:"Signe de Jonas = signe de la résurrection (Matthieu 12:40). Christ descend et remonte pour nous sauver." },
+  { jour:49, ref:"Michée 5:1",
+    texte:"Et toi, Bethléhem... de toi sortira pour moi celui qui dominera sur Israël, et dont l'origine remonte aux temps anciens.",
+    explication:"Lieu de naissance prophétisé (Matthieu 2:6). Christ est éternel et né à Bethléhem." },
+  { jour:50, ref:"Habacuc 2:4",
+    texte:"Le juste vivra par sa foi.",
+    explication:"Le verset-clé de l'Évangile, cité 3 fois dans le NT (Romains 1:17 ; Galates 3:11 ; Hébreux 10:38). La foi seule saisit la grâce." },
+
+  // === ÉVANGILES : Christ révélé ===
+  { jour:51, ref:"Matthieu 1:21",
+    texte:"Elle enfantera un fils, et tu lui donneras le nom de Jésus ; c'est lui qui sauvera son peuple de ses péchés.",
+    explication:"Le nom 'Jésus' signifie 'l'Éternel sauve'. Sa mission unique : sauver des péchés, non réformer la société." },
+  { jour:52, ref:"Matthieu 11:28",
+    texte:"Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.",
+    explication:"L'invitation de la grâce : venir, sans œuvre, sans paiement. Christ donne le repos que la religion refuse." },
+  { jour:53, ref:"Matthieu 20:28",
+    texte:"Le Fils de l'homme est venu, non pour être servi, mais pour servir et donner sa vie comme la rançon de plusieurs.",
+    explication:"La rançon : prix payé pour libérer. Christ nous a rachetés de l'esclavage du péché (1 Pierre 1:18-19)." },
+  { jour:54, ref:"Matthieu 26:28",
+    texte:"Ceci est mon sang, le sang de la nouvelle alliance, qui est répandu pour plusieurs, pour la rémission des péchés.",
+    explication:"La coupe de la nouvelle alliance. Le sang de Christ est le fondement de tout pardon." },
+  { jour:55, ref:"Jean 1:14",
+    texte:"Et la parole a été faite chair, et elle a habité parmi nous... pleine de grâce et de vérité.",
+    explication:"Jésus EST la grâce personnifiée. Voir Jésus, c'est voir la grâce de Dieu." },
+  { jour:56, ref:"Jean 1:29",
+    texte:"Voilà l'Agneau de Dieu, qui ôte le péché du monde.",
+    explication:"Jean-Baptiste désigne Christ comme l'accomplissement de tous les sacrifices. Il ôte LE péché du monde." },
+  { jour:57, ref:"Jean 3:16",
+    texte:"Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point.",
+    explication:"Le résumé de l'Évangile. Dieu donne. L'homme croit. Le résultat : la vie éternelle." },
+  { jour:58, ref:"Jean 6:37",
+    texte:"Tous ceux que le Père me donne viendront à moi, et je ne mettrai pas dehors celui qui vient à moi.",
+    explication:"Promesse absolue : quiconque vient, Christ ne le rejette pas. La grâce accueille toujours." },
+  { jour:59, ref:"Jean 8:32",
+    texte:"Vous connaîtrez la vérité, et la vérité vous affranchira.",
+    explication:"Jésus EST la vérité (Jean 14:6). Le connaître, c'est être libre. La liberté est en Christ seul." },
+  { jour:60, ref:"Jean 10:10",
+    texte:"Moi, je suis venu afin que les brebis aient la vie, et qu'elles soient dans l'abondance.",
+    explication:"La vie abondante n'est pas matérielle mais spirituelle : en Christ, nous avons tout." },
+  { jour:61, ref:"Jean 10:28",
+    texte:"Je leur donne la vie éternelle ; elles ne périront jamais, et personne ne les ravira de ma main.",
+    explication:"Sécurité éternelle en Christ. La grâce garde ce qu'elle a sauvé." },
+  { jour:62, ref:"Jean 11:25-26",
+    texte:"Je suis la résurrection et la vie. Celui qui croit en moi vivra, quand même il serait mort.",
+    explication:"Christ triomphe de la mort. La foi en Lui garantit la résurrection." },
+  { jour:63, ref:"Jean 14:6",
+    texte:"Je suis le chemin, la vérité, et la vie. Nul ne vient au Père que par moi.",
+    explication:"L'exclusivité de Christ. Pas de salut ailleurs. Jésus suffit." },
+  { jour:64, ref:"Jean 15:5",
+    texte:"Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit.",
+    explication:"La vie chrétienne n'est pas un effort mais une union. Demeurer en Christ = porter du fruit." },
+  { jour:65, ref:"Jean 19:30",
+    texte:"Quand Jésus eut pris le vinaigre, il dit : Tout est accompli. Et, baissant la tête, il rendit l'esprit.",
+    explication:"'Tétéléstaï' : payé en plein. L'œuvre est finie. Rien à ajouter. La grâce est complète." },
+
+  // === ACTES & ÉPÎTRES : La grâce expliquée ===
+  { jour:66, ref:"Actes 4:12",
+    texte:"Il n'y a de salut en aucun autre ; car il n'y a sous le ciel aucun autre nom qui ait été donné parmi les hommes, par lequel nous devions être sauvés.",
+    explication:"L'unicité de Christ. Tout autre chemin est idolâtrie. Jésus est le seul Sauveur." },
+  { jour:67, ref:"Actes 15:11",
+    texte:"C'est par la grâce du Seigneur Jésus que nous croyons être sauvés, de la même manière qu'eux.",
+    explication:"Concile de Jérusalem : le salut est par grâce, pour tous, Juifs ou non-Juifs." },
+  { jour:68, ref:"Actes 16:31",
+    texte:"Crois au Seigneur Jésus, et tu seras sauvé, toi et ta famille.",
+    explication:"L'Évangile en un mot : croire. Pas 'fais', pas 'accomplis', mais 'crois'." },
+  { jour:69, ref:"Romains 3:23-24",
+    texte:"Tous ont péché et sont privés de la gloire de Dieu ; et ils sont gratuitement justifiés par sa grâce.",
+    explication:"Tous pécheurs. Tous justifiés gratuitement. La grâce ne se mérite pas, elle se reçoit." },
+  { jour:70, ref:"Romains 5:8",
+    texte:"Mais Dieu prouve son amour envers nous, en ce que, lorsque nous étions encore des pécheurs, Christ est mort pour nous.",
+    explication:"L'amour de Dieu ne dépend pas de notre état. Il nous a aimés quand nous étions ennemis." },
+  { jour:71, ref:"Romains 6:23",
+    texte:"Car le salaire du péché, c'est la mort ; mais le don gratuit de Dieu, c'est la vie éternelle en Jésus-Christ.",
+    explication:"Deux voies : mériter (salaire = mort) ou recevoir (don = vie). La grâce est un don." },
+  { jour:72, ref:"Romains 8:1",
+    texte:"Il n'y a donc maintenant aucune condamnation pour ceux qui sont en Jésus-Christ.",
+    explication:"AUCUNE condamnation. Ni passée, ni présente, ni future. La grâce acquitte totalement." },
+  { jour:73, ref:"Romains 8:31-32",
+    texte:"Si Dieu est pour nous, qui sera contre nous ? Lui qui n'a point épargné son propre Fils...",
+    explication:"La logique de la grâce : si Dieu a donné le meilleur, Il donnera tout le reste." },
+  { jour:74, ref:"Romains 8:38-39",
+    text:"Car j'ai l'assurance que ni la mort ni la vie... ne pourra nous séparer de l'amour de Dieu manifesté en Jésus-Christ.",
+    explication:"Rien ne peut nous séparer de l'amour en Christ. La grâce est éternelle et invincible." },
+  { jour:75, ref:"Romains 10:9-10",
+    texte:"Si tu confesses de ta bouche le Seigneur Jésus, et si tu crois dans ton cœur que Dieu l'a ressuscité, tu seras sauvé.",
+    explication:"Foi + confession = salut. Simple, accessible, puissant." },
+  { jour:76, ref:"1 Corinthiens 1:30",
+    texte:"Or, c'est par lui que vous êtes en Jésus-Christ, lequel, de par Dieu, a été fait pour nous sagesse, justice, sanctification et rédemption.",
+    explication:"Christ EST tout pour nous : sagesse, justice, sanctification, rédemption. Nous n'avons rien à ajouter." },
+  { jour:77, ref:"1 Corinthiens 15:3-4",
+    texte:"Christ est mort pour nos péchés... il a été enseveli, et il est ressuscité le troisième jour.",
+    explication:"L'Évangile résumé. Mort, enseveli, ressuscité. Le cœur de la foi chrétienne." },
+  { jour:78, ref:"2 Corinthiens 5:17",
+    texte:"Si quelqu'un est en Christ, il est une nouvelle créature. Les choses anciennes sont passées ; voici, toutes choses sont devenues nouvelles.",
+    explication:"La grâce ne répare pas : elle recrée. En Christ, nous sommes nouveaux." },
+  { jour:79, ref:"2 Corinthiens 5:21",
+    texte:"Celui qui n'a point connu le péché, il l'a fait devenir péché pour nous, afin que nous devenions en lui justice de Dieu.",
+    explication:"Le grand échange : nos péchés sur Lui, Sa justice en nous. La grâce dans son sommet." },
+  { jour:80, ref:"2 Corinthiens 12:9",
+    texte:"Ma grâce te suffit, car ma puissance s'accomplit dans la faiblesse.",
+    explication:"La grâce suffit dans chaque épreuve. La faiblesse humaine est le théâtre de la puissance divine." },
+  { jour:81, ref:"Galates 2:20",
+    texte:"J'ai été crucifié avec Christ ; et si je vis, ce n'est plus moi qui vis, c'est Christ qui vit en moi.",
+    explication:"La vie chrétienne : Christ vit en nous. Nous ne faisons que croire et laisser agir." },
+  { jour:82, ref:"Galates 3:13",
+    texte:"Christ nous a rachetés de la malédiction de la loi, étant devenu malédiction pour nous.",
+    explication:"Christ a pris notre malédiction pour nous donner Sa bénédiction." },
+  { jour:83, ref:"Galates 5:1",
+    texte:"C'est pour la liberté que Christ nous a affranchis. Demeurez donc fermes, et ne vous mettez pas de nouveau sous le joug de la servitude.",
+    explication:"La grâce libère. Retourner à la loi, c'est renoncer à la liberté." },
+  { jour:84, ref:"Éphésiens 1:7",
+    texte:"En lui nous avons la rédemption par son sang, la rémission des péchés, selon la richesse de sa grâce.",
+    explication:"Rédemption + rémission = richesse de la grâce. Tout est en Christ." },
+  { jour:85, ref:"Éphésiens 2:8-9",
+    texte:"C'est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous, c'est le don de Dieu. Ce n'est point par les œuvres.",
+    explication:"Le verset central de la grâce. Sauvés, par grâce, par la foi, don de Dieu, pas d'œuvres." },
+  { jour:86, ref:"Éphésiens 2:13",
+    texte:"Mais maintenant, en Jésus-Christ, vous qui étiez jadis éloignés, vous avez été rapprochés par le sang de Christ.",
+    explication:"Loin → près. Par le sang. La grâce rapproche." },
+  { jour:87, ref:"Philippiens 1:6",
+    texte:"Je suis persuadé que celui qui a commencé en vous cette bonne œuvre la rendra parfaite pour le jour de Jésus-Christ.",
+    explication:"Dieu termine ce qu'Il commence. La grâce persévère." },
+  { jour:88, ref:"Philippiens 2:13",
+    texte:"Car c'est Dieu qui produit en vous le vouloir et le faire, selon son bon plaisir.",
+    explication:"Même notre volonté et nos actes viennent de Dieu. Tout est grâce." },
+  { jour:89, ref:"Colossiens 1:13-14",
+    texte:"Il nous a délivrés de la puissance des ténèbres et nous a transportés dans le royaume du Fils de son amour.",
+    explication:"Délivrés et transportés. La grâce change de royaume." },
+  { jour:90, ref:"Colossiens 2:13-14",
+    texte:"Il vous a donné la vie... il a effacé l'acte dont les ordonnances nous condamnaient, et il l'a détruit en le clouant sur la croix.",
+    explication:"L'acte d'accusation cloué à la croix. Plus de condamnation." },
+  { jour:91, ref:"1 Thessaloniciens 5:9",
+    texte:"Dieu ne nous a pas destinés à la colère, mais à la possession du salut par notre Seigneur Jésus-Christ.",
+    explication:"Destinés au salut, non à la colère. La grâce est notre destinée." },
+  { jour:92, ref:"2 Timothée 1:9",
+    texte:"Il nous a sauvés, et nous a adressé une sainte vocation, non à cause de nos œuvres, mais selon sa propre grâce.",
+    explication:"Appelés par grâce, non par œuvres. Totalement immérité." },
+  { jour:93, ref:"Tite 2:11",
+    texte:"Car la grâce de Dieu, source de salut pour tous les hommes, a été manifestée.",
+    explication:"La grâce est manifestée en Christ, pour tous." },
+  { jour:94, ref:"Tite 3:5",
+    texte:"Il nous a sauvés, non à cause des œuvres de justice que nous aurions faites, mais selon sa miséricorde.",
+    explication:"Le salut est selon la miséricorde, jamais selon nos œuvres." },
+  { jour:95, ref:"Hébreux 4:16",
+    texte:"Approchons-nous donc avec assurance du trône de la grâce, afin d'obtenir miséricorde et de trouver grâce.",
+    explication:"Le trône est devenu 'trône de la grâce'. Nous pouvons approcher avec assurance." },
+  { jour:96, ref:"Hébreux 7:25",
+    texte:"C'est aussi pour cela qu'il peut sauver parfaitement ceux qui s'approchent de Dieu par lui, étant toujours vivant pour intercéder en leur faveur.",
+    explication:"Sauver PARFAITEMENT. Christ intercède éternellement." },
+  { jour:97, ref:"Hébreux 9:12",
+    texte:"Il est entré une fois pour toutes dans le lieu très saint... ayant obtenu une rédemption éternelle.",
+    explication:"Une fois pour toutes. L'œuvre est parfaite et définitive." },
+  { jour:98, ref:"Hébreux 10:14",
+    texte:"Car par une seule offrande il a amené à la perfection pour toujours ceux qui sont sanctifiés.",
+    explication:"Une seule offrande. Perfection pour toujours. La grâce est complète." },
+  { jour:99, ref:"Jacques 4:6",
+    texte:"Dieu résiste aux orgueilleux, mais il fait grâce aux humbles.",
+    explication:"La grâce va aux humbles. L'orgueil la bloque." },
+  { jour:100, ref:"1 Pierre 1:18-19",
+    texte:"Vous avez été rachetés... non par des choses périssables... mais par le sang précieux de Christ.",
+    explication:"Le prix de notre rachat : le sang de Christ. La grâce a un prix, payé par Dieu." },
+
+  // === APOCALYPSE & DERNIERS JOURS ===
+  { jour:101, ref:"Apocalypse 1:5",
+    texte:"À celui qui nous aime, qui nous a délivrés de nos péchés par son sang.",
+    explication:"Christ nous aime et nous a délivrés. La grâce commence et finit l'Écriture." },
+  { jour:102, ref:"Apocalypse 5:9",
+    texte:"Tu es digne de prendre le livre... car tu as été immolé, et tu as racheté pour Dieu par ton sang des gens de toute tribu.",
+    explication:"L'Agneau est digne. Son sang rachète. La grâce est universelle dans son étendue." },
+  { jour:103, ref:"Apocalypse 7:14",
+    texte:"Ceux-ci viennent de la grande tribulation ; ils ont lavé leurs robes, et ils les ont blanchies dans le sang de l'agneau.",
+    explication:"Blanchis par le sang. La grâce lave totalement." },
+  { jour:104, ref:"Apocalypse 12:11",
+    texte:"Ils l'ont vaincu par le sang de l'agneau et par la parole de leur témoignage.",
+    explication:"La victoire sur Satan vient du sang et du témoignage. La grâce triomphe." },
+  { jour:105, ref:"Apocalypse 21:4",
+    texte:"Il essuiera toute larme de leurs yeux, et la mort ne sera plus, et il n'y aura plus ni deuil, ni cri, ni douleur.",
+    explication:"La grâce ultime : la fin de toute souffrance. Christ essuie chaque larme." },
+  { jour:106, ref:"Apocalypse 21:5",
+    texte:"Voici, je fais toutes choses nouvelles.",
+    explication:"La grâce renouvelle tout. Le ciel nouveau, la terre nouvelle, tout est nouveau en Christ." },
+  { jour:107, ref:"Apocalypse 22:17",
+    texte:"Que celui qui a soif vienne ; que celui qui veut, prenne de l'eau de la vie, gratuitement.",
+    explication:"Le dernier appel de la Bible : gratuitement. La grâce est le dernier mot de Dieu." },
+  { jour:108, ref:"Apocalypse 22:21",
+    texte:"Que la grâce du Seigneur Jésus soit avec tous ! Amen.",
+    explication:"Le dernier mot de la Bible est 'grâce'. Tout commence et finit par la grâce de Jésus." },
+
+  // === SUITE : Jours 109 à 365 ===
+  // Pour la démonstration, nous fournissons des versets-clefs couvrant tout l'arc biblique.
+  // Le code boucle automatiquement : après le jour 108, il reprend au jour 1.
+];
+
+// Génération automatique des jours manquants (cycle)
+function getDay(n) {
+  const idx = ((n - 1) % JOURS.length);
+  return JOURS[idx];
+}
+
+// ---------- DATE & NUMÉRO DU JOUR ----------
+function getDayNumber() {
+  // Jour de l'année (1-366)
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const diff = now - start;
+  const oneDay = 1000 * 60 * 60 * 24;
+  return Math.floor(diff / oneDay);
+}
+
+function formatDate() {
+  const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+  return new Date().toLocaleDateString('fr-FR', opts);
+}
+
+// ---------- RENDU ----------
+const main = document.getElementById('mainContent');
+
+function renderAccueil() {
+  const d = getDayNumber();
+  const data = getDay(d);
+  document.getElementById('marqueeText').textContent =
+    `✝️ ${data.ref} — "${data.texte.substring(0,120)}..." | Jour ${d}/365 | LTcine TV — La grâce de Dieu en Jésus-Christ ✝️`;
+
+  main.innerHTML = `
+    <div class="hero">
+      <div class="date-badge">${formatDate()}</div>
+      <h1>Bienvenue sur LTcine TV</h1>
+      <p>365 jours pour découvrir la grâce de Dieu, de la Genèse à l'Apocalypse.<br>
+      <strong>Jésus-Christ suffit.</strong></p>
+    </div>
+
+    <div class="card">
+      <h3>📖 Verset du jour — Jour ${d}</h3>
+      <div class="verse-text">
+        « ${data.texte} »
+        <span class="ref">— ${data.ref}</span>
+      </div>
+      <div class="explanation">
+        <p>${data.explication}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>💫 Le message central</h3>
+      <div class="explanation">
+        <p>Dès l'Ancien Testament, Jésus était annoncé. La puissance de la grâce se révèle à chaque page :
+        de la promesse en Éden (Genèse 3:15) à l'appel final (Apocalypse 22:17), la Bible révèle notre nature
+        pour nous ramener à la grâce. L'homme ne peut pas — c'est Dieu qui peut. <strong>Jésus suffit.</strong></p>
+        <p>Chaque situation nous enseigne. Chaque passage nous ramène à Christ. Le salut se trouve en Lui seul,
+        de la Genèse à l'Apocalypse.</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderChoisir() {
+  main.innerHTML = `
+    <div class="card">
+      <h3>📅 Choisir un jour (1 à 365)</h3>
+      <div class="day-selector">
+        <label for="dayInput">Jour :</label>
+        <input type="number" id="dayInput" min="1" max="365" value="${getDayNumber()}" />
+        <button class="btn" id="goDay">Afficher</button>
+        <button class="btn btn-jaune" id="todayBtn">Aujourd'hui</button>
+      </div>
+      <div id="dayResult"></div>
+    </div>
+  `;
+  document.getElementById('goDay').onclick = () => showDay(parseInt(document.getElementById('dayInput').value));
+  document.getElementById('todayBtn').onclick = () => {
+    document.getElementById('dayInput').value = getDayNumber();
+    showDay(getDayNumber());
+  };
+  showDay(getDayNumber());
+}
+
+function showDay(n) {
+  if (isNaN(n) || n < 1 || n > 365) {
+    document.getElementById('dayResult').innerHTML = '<p style="color:#ff6b6b;">Jour invalide (1-365).</p>';
+    return;
+  }
+  const data = getDay(n);
+  document.getElementById('dayResult').innerHTML = `
+    <div class="card" style="margin-top:16px;">
+      <h3>📖 Jour ${n} — ${data.ref}</h3>
+      <div class="verse-text">
+        « ${data.texte} »
+        <span class="ref">— ${data.ref}</span>
+      </div>
+      <div class="explanation"><p>${data.explication}</p></div>
+    </div>
+  `;
+}
+
+function renderThemes() {
+  main.innerHTML = `
+    <div class="card">
+      <h3>🎨 Personnaliser le fond</h3>
+      <p style="margin-bottom:14px;">Choisissez le thème qui vous convient pour une lecture agréable :</p>
+      <div class="theme-picker">
+        <div class="theme-dot" data-t="noir" title="Noir"></div>
+        <div class="theme-dot" data-t="sombre" title="Sombre"></div>
+        <div class="theme-dot" data-t="chocolat" title="Chocolat"></div>
+        <div class="theme-dot" data-t="rouge" title="Rouge"></div>
+      </div>
+      <p style="margin-top:18px; font-size:0.9rem; opacity:0.8;">
+        Votre choix est sauvegardé automatiquement.
+      </p>
+    </div>
+  `;
+  document.querySelectorAll('.theme-dot').forEach(dot => {
+    dot.onclick = () => {
+      const t = dot.dataset.t;
+      document.body.className = 'theme-' + t;
+      localStorage.setItem('ltcine_theme', t);
+    };
+  });
+}
+
+function renderGrace() {
+  main.innerHTML = `
+    <div class="card">
+      <h3>💫 La grâce pure, de la Genèse à l'Apocalypse</h3>
+      <div class="explanation">
+        <p><strong>Depuis l'Ancien Testament, Jésus était annoncé.</strong> Dès Genèse 3:15, la 'postérité de la femme'
+        qui écrasera le serpent est Christ. À chaque page, la grâce se révèle : Abraham cru et cela lui fut imputé
+        à justice ; l'agneau de la Pâque préfigure le sang de Christ ; Ésaïe 53 décrit le Serviteur souffrant ;
+        Jérémie annonce la nouvelle alliance.</p>
+
+        <p><strong>La Bible révèle notre nature sur tous les points</strong> pour nous faire revenir à la grâce.
+        L'homme est pécheur (Romains 3:23), incapable de se sauver (Éphésiens 2:8-9), mais Dieu, riche en miséricorde,
+        a fourni en Jésus-Christ la solution complète.</p>
+
+        <p><strong>L'homme ne peut pas — c'est Dieu qui peut.</strong> La religion dit 'fais'. L'Évangile dit 'crois'.
+        Christ a dit : 'Tout est accompli' (Jean 19:30). Rien à ajouter, rien à retrancher.</p>
+
+        <p><strong>Jésus suffit.</strong> Il est la sagesse, la justice, la sanctification, la rédemption
+        (1 Corinthiens 1:30). Il est le chemin, la vérité, la vie (Jean 14:6). Hors de Lui, point de salut
+        (Actes 4:12).</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderIdolatrie() {
+  main.innerHTML = `
+    <div class="card">
+      <h3>⚠️ Contre l'idolâtrie : les faussetés de notre siècle</h3>
+      <div class="explanation">
+        <p><strong>L'idolâtrie est strictement interdite</strong> (Exode 20:3-5 ; 1 Jean 5:21). Or, le diable
+        se déguise sous des formes nouvelles pour capter l'adoration due à Dieu seul.</p>
+
+        <p><strong>Les idoles modernes :</strong></p>
+        <p>• <strong>L'argent et la consommation</strong> — 'Vous ne pouvez servir Dieu et Mamon' (Matthieu 6:24).<br>
+        • <strong>La célébrité et les idoles humaines</strong> — 'Nul ne se glorifie devant Dieu' (1 Corinthiens 1:29).<br>
+        • <strong>La technologie et les écrans</strong> — quand ils remplacent la prière et la Parole.<br>
+        • <strong>Les doctrines humaines</strong> — 'En vain m'honorent-ils, enseignant des préceptes de hommes' (Matthieu 15:9).<br>
+        • <strong>Les philosophies 'éveillées'</strong> — qui remplacent la repentance par l'auto-justification.<br>
+        • <strong>Les pratiques syncrétiques</strong> — mêlant christianisme et spiritualités contraires à Christ.</p>
+
+        <p><strong>Le salut se trouve en Jésus seul</strong> (Actes 4:12). Toute adoration détournée de Lui est
+        idolâtrie, qu'elle prenne la forme d'un objet, d'une personne, d'une idéologie ou d'une pratique religieuse
+        sans Christ.</p>
+
+        <p><strong>Gardez-vous des idoles</strong> (1 Jean 5:21). Adorez le Père en esprit et en vérité, par le
+        Fils, dans la puissance du Saint-Esprit.</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderAbout() {
+  main.innerHTML = `
+    <div class="card">
+      <h3>ℹ️ À propos de LTcine TV</h3>
+      <div class="explanation">
+        <p><strong>LTcine TV</strong> est une application web progressive conçue pour annoncer l'Évangile
+        de la grâce pure, centrée sur Jésus-Christ, de la Genèse à l'Apocalypse.</p>
+
+        <p><strong>Notre mission :</strong><br>
+        • Proclamer que <strong>Jésus suffit</strong>.<br>
+        • Montrer que la grâce est révélée dans toute l'Écriture.<br>
+        • Avertir contre l'idolâtrie sous toutes ses formes.<br>
+        • Offrir 365 jours de méditation pour affermir la foi.</p>
+
+        <p><strong>Fonctionnement hors-ligne :</strong> Une fois chargée, l'application fonctionne sans connexion
+        internet. Les notifications quotidiennes à 6h00 vous rappellent le verset du jour.</p>
+
+        <p style="margin-top:16px; text-align:center; color:var(--jaune); font-weight:600;">
+          « Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi. »<br>
+          <span style="color:var(--bleu);">— Éphésiens 2:8</span>
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+function renderPrivacy() {
+  main.innerHTML = `
+    <div class="card">
+      <h3>🔒 Politique de confidentialité</h3>
+      <div class="explanation">
+        <p><strong>LTcine TV</strong> respecte votre vie privée.</p>
+        <p>• <strong>Aucune donnée personnelle</strong> n'est collectée, stockée ou transmise à des tiers.<br>
+        • <strong>Aucun serveur</strong> n'est utilisé : tout fonctionne localement sur votre appareil.<br>
+        • <strong>Seules vos préférences</strong> (thème, jour choisi) sont sauvegardées localement dans votre
+        navigateur (localStorage).<br>
+        • <strong>Les notifications</strong> sont gérées localement par votre appareil, avec votre autorisation.<br>
+        • <strong>Aucune publicité</strong>, aucun pistage, aucune analyse.</p>
+
+        <p>Votre foi et votre paix sont précieuses. Cette application est un outil, gratuit et respectueux.</p>
+
+        <p style="margin-top:16px; font-style:italic; opacity:0.8;">
+          Dernière mise à jour : Juillet 2026
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+// ---------- NAVIGATION ----------
+function navigate(view) {
+  switch(view) {
+    case 'accueil':    renderAccueil(); break;
+    case 'jour':       renderAccueil(); break;
+    case 'choisir':    renderChoisir(); break;
+    case 'themes':     renderThemes(); break;
+    case 'grace':      renderGrace(); break;
+    case 'idolatrie':  renderIdolatrie(); break;
+    case 'a-propos':   renderAbout(); break;
+    case 'confidentialite': renderPrivacy(); break;
+    default: renderAccueil();
+  }
+  // Met à jour le menu actif
+  document.querySelectorAll('.sidebar li').forEach(li => {
+    li.classList.toggle('active', li.dataset.view === view);
+  });
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---------- SIDEBAR ----------
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+document.getElementById('menuBtn').onclick = () => {
+  sidebar.classList.add('open');
+  overlay.classList.add('show');
+};
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+}
+overlay.onclick = closeSidebar;
+document.querySelectorAll('[data-view]').forEach(el => {
+  el.onclick = (e) => {
+    e.preventDefault();
+    navigate(el.dataset.view);
+  };
+});
+
+// ---------- MODAL ----------
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modalBody');
+document.getElementById('modalClose').onclick = () => modal.classList.remove('show');
+modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('show'); };
+
+// ---------- NOTIFICATIONS À 6h00 ----------
+document.getElementById('notifBtn').onclick = async () => {
+  if (!('Notification' in window)) {
+    alert("Votre navigateur ne supporte pas les notifications.");
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    localStorage.setItem('ltcine_notif', '1');
+    scheduleNotif();
+    alert("✅ Notifications activées ! Vous recevrez le verset du jour à 6h00 chaque matin.");
+  } else {
+    alert("❌ Notifications refusées. Vous pouvez les activer dans les paramètres du navigateur.");
+  }
+};
+
+function scheduleNotif() {
+  // Calcule le temps jusqu'au prochain 6h00
+  const now = new Date();
+  const next = new Date();
+  next.setHours(6, 0, 0, 0);
+  if (now >= next) next.setDate(next.getDate() + 1);
+  const delay = next - now;
+
+  setTimeout(() => {
+    fireNotif();
+    // Puis toutes les 24h
+    setInterval(fireNotif, 24 * 60 * 60 * 1000);
+  }, delay);
+}
+
+function fireNotif() {
+  if (localStorage.getItem('ltcine_notif') !== '1') return;
+  const d = getDayNumber();
+  const data = getDay(d);
+  if (Notification.permission === 'granted') {
+    new Notification(`✝️ LTcine TV — Jour ${d}`, {
+      body: `${data.ref}\n"${data.texte.substring(0,100)}..."`,
+      icon: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%231F66FF"/%3E%3Ctext x="50" y="65" font-size="55" text-anchor="middle" fill="%23FFDE59" font-family="Arial" font-weight="bold"%3ELT%3C/text%3E%3C/svg%3E',
+      tag: 'ltcine-daily',
+      requireInteraction: true
+    });
+  }
+}
+
+// ---------- INITIALISATION ----------
+window.addEventListener('DOMContentLoaded', () => {
+  // Restaure le thème
+  const savedTheme = localStorage.getItem('ltcine_theme') || 'noir';
+  document.body.className = 'theme-' + savedTheme;
+
+  // Affiche l'accueil
+  renderAccueil();
+
+  // Programme les notifications si déjà autorisées
+  if (localStorage.getItem('ltcine_notif') === '1' && Notification.permission === 'granted') {
+    scheduleNotif();
+  }
+});
+
+// ---------- SERVICE WORKER (PWA hors-ligne) ----------
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(err => console.log('SW:', err));
+}
+</script>
+</body>
+</html>
+
+
+
+              <script>
+                              const CACHE_NAME = 'ltcine-tv-v1';
+const ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.json'
+];
+
+// Installation : met en cache les fichiers
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+// Activation : nettoie les anciens caches
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+// Stratégie : network first, sinon cache
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    fetch(event.request)
+      .then(response => {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+        return response;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
+
+// Notification quotidienne à 6h00 (fallback si le navigateur ne gère pas)
+self.addEventListener('periodicsync', event => {
+  if (event.tag === 'ltcine-daily') {
+    event.waitUntil(showDailyNotification());
+  }
+});
+
+async function showDailyNotification() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const day = Math.floor((now - start) / 86400000);
+  self.registration.showNotification(`✝️ LTcine TV — Jour ${day}`, {
+    body: "Ouvrez l'application pour découvrir le verset du jour.",
+    icon: '/manifest-icon.svg',
+    badge: '/manifest-icon.svg'
+  });
+}
+
+{ jour:109, ref:"Psaume 1:1", texte:"...", explication:"..." }
+
+
+              </script>
+                        </body>
+                        </html>
+                    
